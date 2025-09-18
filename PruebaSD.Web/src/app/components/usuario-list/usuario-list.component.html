@@ -1,0 +1,49 @@
+<div class="container">
+  <h2>Consulta de Usuarios</h2>
+  
+  <div class="search-section">
+    <button 
+      class="btn-buscar" 
+      (click)="buscarUsuarios()" 
+      [disabled]="loading">
+      {{ loading ? 'Cargando...' : 'Buscar' }}
+    </button>
+  </div>
+
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <div class="table-container" *ngIf="usuarios.length > 0">
+    <table class="usuarios-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Email</th>
+          <th>Fecha Nacimiento</th>
+          <th>Activo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let usuario of usuarios">
+          <td>{{ usuario.id }}</td>
+          <td>{{ usuario.nombre }}</td>
+          <td>{{ usuario.apellido }}</td>
+          <td>{{ usuario.email }}</td>
+          <td>{{ usuario.fechaNacimiento | date:'dd/MM/yyyy' }}</td>
+          <td>
+            <span class="status" [class.activo]="usuario.activo" [class.inactivo]="!usuario.activo">
+              {{ usuario.activo ? 'Sí' : 'No' }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="usuarios.length === 0 && !loading && !error" class="no-data">
+    Haz clic en "Buscar" para cargar los usuarios
+  </div>
+</div>
